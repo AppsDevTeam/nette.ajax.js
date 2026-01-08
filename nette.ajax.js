@@ -320,7 +320,7 @@ $.nette.ext('validation', {
 				var ie = this.ie();
 				notValid = (analyze.form.get(0).onsubmit && analyze.form.get(0).onsubmit((typeof ie !== 'undefined' && ie < 9) ? undefined : e) === false);
 			} else { // Nette 2.4 and up
-				notValid = ((analyze.form.get(0).onsubmit ? analyze.form.triggerHandler('submit') : Nette.validateForm(analyze.form.get(0))) === false)
+				notValid = ((analyze.form.get(0).onsubmit ? analyze.form.triggerHandler('submit') : Nette.validateForm(analyze.el.get(0))) === false)
 			}
 			if (notValid) {
 				e.stopImmediatePropagation();
@@ -412,16 +412,6 @@ $.nette.ext('forms', {
 			if (typeof originalData !== 'string') {
 				for (var i in originalData) {
 					formData.append(i, originalData[i]);
-				}
-			}
-			
-			// remove empty file inputs as these causes Safari 11 to stall
-			// https://stackoverflow.com/questions/49672992/ajax-request-fails-when-sending-formdata-including-empty-file-input-in-safari
-			if (formData.entries && navigator.userAgent.match(/version\/11(\.[0-9]*)? safari/i)) {
-				for (var pair of formData.entries()) {
-					if (pair[1] instanceof File && pair[1].name === '' && pair[1].size === 0) {
-						formData.delete(pair[0]);
-					}
 				}
 			}
 
